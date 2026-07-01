@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AnimeVerse</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h1>AnimeVerse</h1>
+
+    <input type="text" id="searchInput" placeholder="Search anime..." onkeyup="liveSearch()">
+    <div id="searchResults" class="search-results"></div>
+    <button onclick="searchAnime()">Search</button>
+
+    <div class="nav-links">
+        <a href="/foryou">For You</a>
+
+    <div class="dropdown">
+    <button class="personal-btn">
+    Personalization ⬇
+    </button>
+
+    <div class="dropdown-content">
+
+        <!-- FIRST LEVEL -->
+        <div class="sub-dropdown">
+            <span>Genre ▶</span>
+            <div class="sub-dropdown-content">
+                <a href="/genre_page/1">Action</a>
+                <a href="/genre_page/22">Romance</a>
+                <a href="/genre_page/4">Comedy</a>
+                <a href="/genre_page/14">Fantasy</a>
+            </div>
+        </div>
+
+        <div class="sub-dropdown">
+            <span>Mood ▶</span>
+            <div class="sub-dropdown-content">
+                <a href="/mood_page/happy">Happy</a>
+                <a href="/mood_page/sad">Sad</a>
+                <a href="/mood_page/excited">Excited</a>
+                <a href="/mood_page/relaxed">Relaxed</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+        <a href="/favorites_page">Favorites</a>
+        <a href="/history_page">History</a>
+
+        <button id="themeToggle">🌙</button>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+    <iframe id="heroTrailer"
+        src=""
+        frameborder="0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+    </iframe>
+
+    <div class="hero-overlay">
+        <h1>AnimeVerse</h1>
+        <p>Your Personalized Anime World</p>
+    </div>
+
+</section>
+
+<!-- TOP ANIME -->
+<h2 class="section-title">Top Anime</h2>
+<div id="anime-container" class="anime-grid"></div>
+
+<!-- CHAT -->
+<div class="chatbot">
+
+    <!-- ROUND BUTTON -->
+    <div class="chat-header" onclick="toggleChat()">
+        🤖
+    </div>
+
+    <!-- CHAT WINDOW -->
+    <div class="chat-body" id="chatBody">
+
+        <div class="chat-top">
+            AnimeVerse AI
+            <span onclick="toggleChat()" style="cursor:pointer;">✖</span>
+        </div>
+
+        <div id="chatMessages">
+
+            <p class="bot-msg">
+                Hello 👋 Ask me anything about anime!
+            </p>
+
+        </div>
+
+        <div class="chat-input-area">
+
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Type a message..."
+            >
+
+            <button onclick="sendMessage()">➤</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="trailer-modal">
+
+    <div class="trailer-content">
+
+        <span class="close-btn" onclick="closeTrailer()">✖</span>
+
+    <iframe
+        id="trailer-frame"
+        width="700"
+        height="400"
+        frameborder="0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+    </iframe>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

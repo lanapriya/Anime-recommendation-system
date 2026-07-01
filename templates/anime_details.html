@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>{{ anime.title }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<nav class="navbar">
+    <h2>AnimeVerse</h2>
+    <a href="/">⬅ Back</a>
+</nav>
+
+<h1>{{ anime.title }}</h1>
+
+<img src="{{ anime.images.jpg.large_image_url }}" width="250">
+
+<p>⭐ {{ anime.score }}</p>
+<p>Episodes: {{ anime.episodes }}</p>
+
+<p>{{ anime.synopsis }}</p>
+
+<br><br>
+<h4>You can stream this anime on:</h4>
+<a href="https://www.netflix.com/search?q={{ anime.title }}" target="_blank">
+Netflix
+</a><br>
+
+<a href="https://www.crunchyroll.com/search?q={{ anime.title }}" target="_blank">
+Crunchyroll
+</a>
+
+<br><br>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

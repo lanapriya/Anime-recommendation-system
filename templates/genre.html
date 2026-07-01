@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Genre</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+<h2>Genre</h2>
+<a href="/">⬅ Back</a>
+</nav>
+
+<div class="anime-grid">
+{% for anime in anime_list %}
+
+<div class="card">
+
+    <img src="{{ anime.images.jpg.large_image_url if anime.images else '' }}">
+
+    <h3>{{ anime.title }}</h3>
+
+    <p>⭐ {{ anime.score if anime.score else 'N/A' }}</p>
+
+    <button onclick="goToDetails('{{ anime.title }}', '{{ anime.mal_id }}')">
+    View Details
+</button>
+
+    <button class="trailer-btn"
+        data-trailer="{{ anime.trailer.youtube_id if anime.trailer else '' }}">
+        Trailer
+    </button>
+
+    <button onclick="toggleFavorite(
+        this,
+        '{{ anime.title }}',
+        '{{ anime.images.jpg.large_image_url }}',
+        '{{ anime.score }}'
+        )">
+        🤍
+    </button>
+
+    <a href="/similar/{{ anime.title }}">
+        <button>Similar</button>
+    </a>
+
+</div>
+
+{% endfor %}
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

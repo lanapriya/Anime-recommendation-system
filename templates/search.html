@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Search</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>AnimeVerse</h2>
+    <a href="/">⬅ Back</a>
+</nav>
+
+<h1 style="margin-left:20px;">
+Search Results for "{{ query }}"
+</h1>
+
+<div class="anime-grid">
+
+{% for anime in anime_list %}
+
+<div class="card">
+
+<img src="{{ anime.images.jpg.large_image_url }}">
+
+<h3>{{ anime.title }}</h3>
+
+<p>⭐ {{ anime.score }}</p>
+
+<button onclick="goToDetails('{{ anime.title }}', '{{ anime.mal_id }}')">
+    View Details
+</button>
+
+<button class="trailer-btn"
+data-trailer="{{ anime.trailer.youtube_id if anime.trailer else '' }}">
+Trailer
+</button>
+
+<button class="fav-btn"
+data-title="{{ anime.title }}"
+data-image="{{ anime.images.jpg.large_image_url }}"
+data-score="{{ anime.score }}">
+🤍
+</button>
+
+<a href="/similar/{{ anime.title }}">
+<button>Similar</button>
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

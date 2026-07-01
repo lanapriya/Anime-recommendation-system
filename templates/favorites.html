@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Favorites</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h2>AnimeVerse</h2>
+    <a href="/">⬅ Back</a>
+</nav>
+
+<h1 style="margin-left:20px;">Your Favorites ❤️</h1>
+
+<div id="anime-container" class="anime-grid"></div>
+
+<div style="margin:20px;">
+    <button onclick="clearFavorites()">Clear All</button>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<script>
+window.onload = function(){
+    loadFavorites();
+}
+</script>
+
+</body>
+</html>

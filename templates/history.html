@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>History</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <nav class="navbar">
+    <h2>AnimeVerse</h2>
+    <a href="/">⬅ Back</a>
+</nav>
+
+<h1>Your History📜</h1>
+
+<div id="anime-container" class="anime-grid"></div>
+
+<button onclick="clearHistory()">Clear History</button>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<script>
+loadHistory();
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AnimeVerse</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+font-family:Arial;
+background:linear-gradient(135deg,#020617,#0f172a,#020617);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+/* card */
+
+.container{
+width:350px;
+padding:40px;
+border-radius:15px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+box-shadow:0 0 40px rgba(56,189,248,0.3);
+text-align:center;
+}
+
+/* inputs */
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+outline:none;
+background:rgba(255,255,255,0.1);
+color:white;
+}
+
+/* button */
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+background:#38bdf8;
+color:white;
+cursor:pointer;
+}
+
+/* message */
+
+#message{
+margin-bottom:10px;
+font-size:14px;
+}
+
+.success{
+color:#4ade80;
+}
+
+.error{
+color:#f87171;
+}
+
+/* password eye */
+
+.password-box{
+position:relative;
+}
+
+.password-box span{
+position:absolute;
+right:10px;
+top:50%;
+transform:translateY(-50%);
+cursor:pointer;
+color:#aaa;
+}
+
+.switch{
+margin-top:10px;
+cursor:pointer;
+color:#38bdf8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2 id="title">Login</h2>
+
+<div id="message"></div>
+
+<!-- LOGIN FORM -->
+<form id="loginForm">
+
+<input type="email" id="loginEmail" placeholder="Email" required>
+
+<div class="password-box">
+<input type="password" id="loginPassword" placeholder="Password" required>
+<span onclick="togglePassword('loginPassword')">👁️</span>
+</div>
+
+<button type="submit">Login</button>
+
+</form>
+
+<!-- SIGNUP FORM -->
+<form id="signupForm" style="display:none">
+
+<input type="text" id="signupUsername" placeholder="Username" required>
+<input type="email" id="signupEmail" placeholder="Email" required>
+
+<div class="password-box">
+<input type="password" id="signupPassword" placeholder="Password" required>
+<span onclick="togglePassword('signupPassword')">👁️</span>
+</div>
+
+<button type="submit">Sign Up</button>
+
+</form>
+
+<p class="switch" onclick="toggleForm()">Create account</p>
+
+</div>
+
+<script>
+
+function toggleForm(){
+let login = document.getElementById("loginForm")
+let signup = document.getElementById("signupForm")
+let title = document.getElementById("title")
+let switchText = document.querySelector(".switch")
+let message = document.getElementById("message")
+
+message.innerText = ""
+
+if(login.style.display === "none"){
+login.style.display = "block"
+signup.style.display = "none"
+title.innerText = "Login"
+switchText.innerText = "Create account"
+}else{
+login.style.display = "none"
+signup.style.display = "block"
+title.innerText = "Sign Up"
+switchText.innerText = "Already have account?"
+}
+}
+
+/* password toggle */
+function togglePassword(id){
+let input = document.getElementById(id)
+input.type = input.type === "password" ? "text" : "password"
+}
+
+/* LOGIN */
+document.getElementById("loginForm").addEventListener("submit", async function(e){
+e.preventDefault()
+
+let res = await fetch("/login_user", {
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body: JSON.stringify({
+email: document.getElementById("loginEmail").value,
+password: document.getElementById("loginPassword").value
+})
+})
+
+let data = await res.json()
+let msg = document.getElementById("message")
+
+if(data.status === "success"){
+msg.className = "success"
+msg.innerText = "Login successful!"
+window.location.href = "/"
+}else{
+msg.className = "error"
+msg.innerText = data.message
+}
+})
+
+/* SIGNUP */
+document.getElementById("signupForm").addEventListener("submit", async function(e){
+e.preventDefault()
+
+let res = await fetch("/signup", {
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body: JSON.stringify({
+username: document.getElementById("signupUsername").value,
+email: document.getElementById("signupEmail").value,
+password: document.getElementById("signupPassword").value
+})
+})
+
+let data = await res.json()
+let msg = document.getElementById("message")
+
+if(data.status === "success"){
+msg.className = "success"
+msg.innerText = data.message
+}else{
+msg.className = "error"
+msg.innerText = data.message
+}
+})
+
+</script>
+
+</body>
+</html>

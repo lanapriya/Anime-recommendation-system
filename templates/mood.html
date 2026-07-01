@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mood</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+<h2>Mood: {{ mood }}</h2>
+<a href="/">⬅ Back</a>
+</nav>
+
+<div class="anime-grid">
+
+{% for anime in anime_list %}
+<div class="card">
+
+    <img src="{{ anime.images.jpg.large_image_url }}">
+
+    <h3>{{ anime.title }}</h3>
+
+    <p>⭐ {{ anime.score }}</p>
+
+    <button onclick="goToDetails('{{ anime.title }}', '{{ anime.mal_id }}')">
+    View Details
+</button>
+
+    {% if anime.trailer and anime.trailer.youtube_id %}
+    <button onclick="openTrailer('https://www.youtube.com/embed/{{ anime.trailer.youtube_id }}')">
+        Trailer
+    </button>
+    {% else %}
+    <button disabled>No Trailer</button>
+    {% endif %}
+
+    <button onclick="toggleFavorite(
+        this,
+        '{{ anime.title }}',
+        '{{ anime.images.jpg.large_image_url }}',
+        '{{ anime.score }}'
+        )">
+        🤍
+    </button>
+
+</div>
+{% endfor %}
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
